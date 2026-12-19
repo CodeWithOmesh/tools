@@ -36,7 +36,7 @@ Add future tools as sibling folders such as `image-compressor/`, `word-counter/`
 | PDF Tools (merge, split, organize, rotate, JPG to PDF, PDF to JPG, page numbers, watermark, sign) | `/tools/pdf-tools/` | `pdf-tools/` |
 | Image Tools (resize, convert, crop) | `/tools/image-tools/` | `image-tools/` |
 | Payslip Generator | `/tools/payslip-generator/` | `payslip-generator/` |
-| DSA Visualizer (Big-O, bubble, selection, insertion, merge and quick sort) | `/tools/dsa-visualizer/` | `dsa-visualizer/` |
+| DSA Visualizer (Big-O, five sorts, binary search, stack & queue, linked list, BST, BFS & DFS) | `/tools/dsa-visualizer/` | `dsa-visualizer/` |
 
 ## Run one tool locally
 

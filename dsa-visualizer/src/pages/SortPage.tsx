@@ -16,7 +16,7 @@ export default function SortPage({ topic }: { topic: Topic }) {
   const [text, setText] = useState("");
   const [error, setError] = useState("");
   const frames = useMemo(() => SORTS[id](list), [id, list]);
-  const player = usePlayer(frames.length);
+  const player = usePlayer(frames.length, frames);
   const frame = frames[Math.min(player.index, frames.length - 1)];
 
   const newList = (p: Preset = preset, n: number = size) => {

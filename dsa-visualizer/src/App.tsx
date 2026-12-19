@@ -4,7 +4,23 @@ import { ArrowUpRight, House } from "lucide-react";
 import Home from "./pages/Home";
 import SortPage from "./pages/SortPage";
 import BigOPage from "./pages/BigOPage";
+import SearchPage from "./pages/SearchPage";
+import StackQueuePage from "./pages/StackQueuePage";
+import LinkedListPage from "./pages/LinkedListPage";
+import BstPage from "./pages/BstPage";
+import GraphPage from "./pages/GraphPage";
+import type { Topic } from "./topics";
 import { HOME_META, LIVE_TOPICS, SITE_URL } from "./topics";
+
+/** The page component for each topic that is not a sort. */
+const PAGES: Record<string, (props: { topic: Topic }) => JSX.Element> = {
+  "big-o": BigOPage,
+  "binary-search": SearchPage,
+  "stack-queue": StackQueuePage,
+  "linked-list": LinkedListPage,
+  "binary-search-tree": BstPage,
+  "bfs-dfs": GraphPage,
+};
 
 function setMeta(selector: string, attribute: string, value: string) {
   document.querySelector(selector)?.setAttribute(attribute, value);
@@ -66,9 +82,10 @@ export default function App() {
       <main>
         <Routes>
           <Route path="/" element={<Home />} />
-          {LIVE_TOPICS.map((t) => (
-            <Route key={t.path} path={`/${t.path}`} element={t.sort ? <SortPage key={t.path} topic={t} /> : <BigOPage topic={t} />} />
-          ))}
+          {LIVE_TOPICS.map((t) => {
+            const Page = PAGES[t.path];
+            return <Route key={t.path} path={`/${t.path}`} element={t.sort ? <SortPage key={t.path} topic={t} /> : <Page topic={t} />} />;
+          })}
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </main>

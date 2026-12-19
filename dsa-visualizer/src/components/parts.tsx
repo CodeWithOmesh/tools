@@ -144,3 +144,24 @@ export function BookBox({ topic }: { topic?: Pick<Topic, "name" | "short" | "boo
     </aside>
   );
 }
+
+/** Page heading: group, Short number, name and the book's one-paragraph explanation. */
+export function TopicHead({ topic }: { topic: Pick<Topic, "group" | "short" | "name" | "what"> }) {
+  return (
+    <header className="topic-head">
+      <span className="kicker">{topic.group} · Short #{topic.short}</span>
+      <h1>{topic.name} <em>visualized</em></h1>
+      <p className="lead">{topic.what}</p>
+    </header>
+  );
+}
+
+export function Trap({ text }: { text?: string }) {
+  if (!text) return null;
+  return (
+    <div className="trap">
+      <h3>Common trap</h3>
+      <p>{text}</p>
+    </div>
+  );
+}

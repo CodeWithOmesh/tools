@@ -1,7 +1,11 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 
-/** Plays a list of frames: play/pause, step forward/back, reset and speed. */
-export function usePlayer(length: number) {
+/**
+ * Plays a list of frames: play/pause, step forward/back, reset and speed.
+ * `frames` is any value that changes when there is a new run (usually the frames array);
+ * then the player starts again from the first frame, and plays at once if `autoplay` is set.
+ */
+export function usePlayer(length: number, frames?: unknown, autoplay = false) {
   const [index, setIndex] = useState(0);
   const [playing, setPlaying] = useState(false);
   const [speed, setSpeed] = useState(3); // 1 (slow) … 5 (fast)
@@ -11,8 +15,8 @@ export function usePlayer(length: number) {
   // New list of frames: start again from the beginning.
   useEffect(() => {
     setIndex(0);
-    setPlaying(false);
-  }, [length]);
+    setPlaying(autoplay && length > 1);
+  }, [length, frames, autoplay]);
 
   useEffect(() => {
     if (!playing) return;
