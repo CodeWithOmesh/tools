@@ -170,7 +170,7 @@ export default function StackQueuePage({ topic }: { topic: Topic }) {
         <button role="tab" aria-selected={tab === "queue"} className={`chip ${tab === "queue" ? "on" : ""}`} onClick={() => setTab("queue")}>Queue &amp; deque · first in, first out</button>
       </div>
       {tab === "stack" ? <StackPart topic={topic} /> : <QueuePart />}
-      <BookBox topic={tab === "stack" ? topic : { name: "Queues & Deques", short: 6, bookPage: 8 }} />
+      <BookBox topic={tab === "stack" ? topic : { name: "Queues & Deques", short: 6, bookPage: 8, video: "BcdNK2lN72U" }} />
     </article>
   );
 }

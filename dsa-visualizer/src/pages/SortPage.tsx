@@ -2,7 +2,7 @@ import { useMemo, useState } from "react";
 import { Shuffle } from "lucide-react";
 import { CODE, SORTS, makeList, parseNumbers, type Preset } from "../algo/sorts";
 import { usePlayer } from "../components/usePlayer";
-import { Bars, BigOTable, BookBox, CodePanel, Controls, Legend } from "../components/parts";
+import { Bars, BigOTable, BookBox, CodePanel, Controls, Legend, TopicHead } from "../components/parts";
 import type { Topic } from "../topics";
 
 const PRESETS: [Preset, string][] = [["random", "Random"], ["nearly", "Nearly sorted"], ["reversed", "Reversed"], ["few", "Few unique"]];
@@ -34,11 +34,7 @@ export default function SortPage({ topic }: { topic: Topic }) {
 
   return (
     <article className="topic">
-      <header className="topic-head">
-        <span className="kicker">{topic.group} · Short #{topic.short}</span>
-        <h1>{topic.name} <em>visualized</em></h1>
-        <p className="lead">{topic.what}</p>
-      </header>
+      <TopicHead topic={topic} />
 
       <section className="stage card">
         <div className="note" aria-live="polite">{frame.note}</div>

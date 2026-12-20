@@ -36,3 +36,10 @@ npm test
 npm run typecheck
 npm run build
 ```
+
+## YouTube links
+
+Each topic's "Watch the Short" button uses the `video` ID in `src/topics.ts` (the part after `/shorts/` in a Short's link).
+Topics whose Short is not out yet show a "DSA playlist" button instead, linking to the
+[Data Structures Visualized](https://www.youtube.com/playlist?list=PLSfUa_QwX6rY) playlist.
+When a new Short is published, add `video: "<id>"` to its topic.

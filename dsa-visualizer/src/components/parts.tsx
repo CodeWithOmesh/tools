@@ -1,6 +1,6 @@
 import { ArrowUpRight, ChevronLeft, ChevronRight, Pause, Play, RotateCcw, SkipForward, Youtube } from "lucide-react";
 import type { SortFrame } from "../algo/sorts";
-import { BOOK_URL, SAMPLE_URL, SHORTS_URL, type BigORow, type Topic } from "../topics";
+import { BOOK_URL, PLAYLIST_URL, SAMPLE_URL, shortUrl, type BigORow, type Topic } from "../topics";
 
 /** A coloured Big-O badge, like the ones in the book. */
 export function BigO({ value, level }: { value: string; level: number }) {
@@ -123,7 +123,7 @@ export function Controls(p: {
 }
 
 /** "Learn more" box: the book and the matching Short. Without a topic it describes the whole book. */
-export function BookBox({ topic }: { topic?: Pick<Topic, "name" | "short" | "bookPage"> }) {
+export function BookBox({ topic }: { topic?: Pick<Topic, "name" | "short" | "bookPage" | "video"> }) {
   return (
     <aside className="book-box">
       <img src={`${import.meta.env.BASE_URL}dsa-book.jpg`} alt="Data Structures & Algorithms, Visually book cover" width={120} height={170} loading="lazy" />
@@ -138,7 +138,11 @@ export function BookBox({ topic }: { topic?: Pick<Topic, "name" | "short" | "boo
         <div className="row">
           <a className="btn gold" href={BOOK_URL} target="_blank" rel="noopener">Get the book · $15 <ArrowUpRight size={15} /></a>
           <a className="btn ghost" href={SAMPLE_URL} target="_blank" rel="noopener">Free sample</a>
-          <a className="btn ghost" href={SHORTS_URL} target="_blank" rel="noopener"><Youtube size={16} /> {topic ? `Watch Short #${topic.short}` : "DSA in 20 seconds"}</a>
+          {topic?.video ? (
+            <a className="btn ghost" href={shortUrl(topic.video)} target="_blank" rel="noopener"><Youtube size={16} /> Watch the Short</a>
+          ) : (
+            <a className="btn ghost" href={PLAYLIST_URL} target="_blank" rel="noopener"><Youtube size={16} /> DSA playlist</a>
+          )}
         </div>
       </div>
     </aside>
@@ -146,10 +150,10 @@ export function BookBox({ topic }: { topic?: Pick<Topic, "name" | "short" | "boo
 }
 
 /** Page heading: group, Short number, name and the book's one-paragraph explanation. */
-export function TopicHead({ topic }: { topic: Pick<Topic, "group" | "short" | "name" | "what"> }) {
+export function TopicHead({ topic }: { topic: Pick<Topic, "group" | "short" | "name" | "what" | "bookPage" | "video"> }) {
   return (
     <header className="topic-head">
-      <span className="kicker">{topic.group} · Short #{topic.short}</span>
+      <span className="kicker">{topic.group} · {topic.video ? `Short #${topic.short}` : `Book page ${topic.bookPage}`}</span>
       <h1>{topic.name} <em>visualized</em></h1>
       <p className="lead">{topic.what}</p>
     </header>

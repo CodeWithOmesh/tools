@@ -3,7 +3,9 @@ import type { SortId } from "./algo/sorts";
 export const SITE_URL = "https://codewithomesh.com/tools/dsa-visualizer";
 export const BOOK_URL = "https://codewithomesh.gumroad.com/l/dsa-visually";
 export const SAMPLE_URL = "https://codewithomesh.gumroad.com/l/dsa-visually-free";
-export const SHORTS_URL = "https://www.youtube.com/@CodeWithOmesh/shorts";
+/** The "Data Structures Visualized" playlist on the Code with Omesh channel. */
+export const PLAYLIST_URL = "https://www.youtube.com/playlist?list=PLSfUa_QwX6rY";
+export const shortUrl = (id: string) => `https://www.youtube.com/shorts/${id}`;
 
 export interface BigORow {
   label: string;
@@ -27,6 +29,8 @@ export interface Topic {
   bigO: BigORow[];
   trap?: string;
   sort?: SortId;
+  /** YouTube ID of the published Short for this topic, if it is out yet. */
+  video?: string;
   live: boolean;
   title: string;
   description: string;
@@ -41,6 +45,7 @@ export const HOME_META = {
 export const TOPICS: Topic[] = [
   {
     path: "big-o",
+    video: "WDX_-_nr9uY",
     name: "Big-O",
     group: "Basics",
     short: 1,
@@ -149,6 +154,7 @@ export const TOPICS: Topic[] = [
   },
   {
     path: "binary-search",
+    video: "lGkuaj7wpfY",
     name: "Binary Search",
     group: "Searching",
     short: 15,
@@ -166,6 +172,7 @@ export const TOPICS: Topic[] = [
   },
   {
     path: "stack-queue",
+    video: "jOFawS7QZHI",
     name: "Stack & Queue",
     group: "Data structures",
     short: 5,
@@ -185,6 +192,7 @@ export const TOPICS: Topic[] = [
   },
   {
     path: "linked-list",
+    video: "CgQ4dYofAeQ",
     name: "Linked List",
     group: "Data structures",
     short: 3,
