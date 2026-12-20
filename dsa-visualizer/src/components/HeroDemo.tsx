@@ -11,13 +11,16 @@ const ORDER: { id: SortId; name: string; path: string; fn: string }[] = [
   { id: "merge", name: "Merge Sort", path: "merge-sort", fn: "mergeSort(list)" },
 ];
 
+/** Time per step: slow enough to follow each comparison (~20 s per sort). */
+const STEP_MS = 450;
+
 const reduceMotion = () => typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
 
 /** A real sort playing on its own in the hero: cycles through four algorithms on fresh random lists. */
 export function HeroDemo() {
   const [round, setRound] = useState(0);
   const algo = ORDER[round % ORDER.length];
-  const frames = useMemo(() => SORTS[algo.id](makeList(12, "random")), [algo.id, round]);
+  const frames = useMemo(() => SORTS[algo.id](makeList(8, "random")), [algo.id, round]);
   const still = reduceMotion();
   const [i, setI] = useState(0);
 
@@ -25,9 +28,9 @@ export function HeroDemo() {
   useEffect(() => {
     if (still) return;
     const last = frames.length - 1;
-    const t = window.setTimeout(() => (i >= last ? setRound((r) => r + 1) : setI(i + 1)), i >= last ? 1600 : algo.id === "bubble" ? 70 : 110);
+    const t = window.setTimeout(() => (i >= last ? setRound((r) => r + 1) : setI(i + 1)), i >= last ? 2400 : STEP_MS);
     return () => window.clearTimeout(t);
-  }, [i, frames, still, algo.id]);
+  }, [i, frames, still]);
 
   const frame = frames[Math.min(i, frames.length - 1)];
   const progress = Math.round((i / Math.max(1, frames.length - 1)) * 100);
